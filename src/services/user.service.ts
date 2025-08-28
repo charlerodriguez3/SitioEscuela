@@ -13,7 +13,6 @@ export class UserService {
   constructor(private http: HttpClient) {}
 
   getUserInfoByEmail(email: string): Observable<Estudiante> {
-    // Este endpoint debe devolver un objeto Estudiante completo
-    return this.http.get<Estudiante>(`${this.apiUrl}/estudiantes/byemail/${email}`);
+    return this.http.get<Estudiante>(`${this.apiUrl}/Estudiante/GetEstudianteByCorreo/${email}`);
   }
 }

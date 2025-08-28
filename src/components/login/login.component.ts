@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
 import { Router } from '@angular/router';
 import { Estudiante } from '../../models/estudiante.model';
+import { UserStateService } from '../../services/user-state.service';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-login',
@@ -22,18 +24,33 @@ export class LoginComponent {
     Creditos: 0
   };
 
-  constructor(private authService: AuthService,  private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private userService: UserService,
+    private router: Router,
+    private userStateService: UserStateService 
+  ) {}
 
+  
   onSubmit() {
     this.authService.login(this.estudiante).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         console.log('Login exitoso:', response);
-        this.router.navigate(['/home']);
+
+  
+        const userEmail = this.estudiante.Correo; 
+        
+
+        this.userService.getUserInfoByEmail(userEmail).subscribe({
+          next: (estudiante: Estudiante) => {
+            this.userStateService.setEstudiante(estudiante);
+            this.router.navigate(['/home']);
+          }
+        });
       },
       error: (error) => {
         console.error('Error de login:', error);
       },
     });
-
   }
 }
