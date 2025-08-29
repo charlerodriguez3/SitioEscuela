@@ -16,12 +16,12 @@ import { UserService } from '../../services/user.service';
 })
 export class LoginComponent {
   estudiante: Estudiante = {
-    Id: 0,
-    Nombre: '',
-    Apellido: '',
-    Correo: '',
-    Clave: '',
-    Creditos: 0
+    id: 0,
+    nombre: '',
+    apellido: '',
+    correo: '',
+    clave: '',
+    creditos: 0
   };
 
   constructor(
@@ -38,11 +38,12 @@ export class LoginComponent {
         console.log('Login exitoso:', response);
 
   
-        const userEmail = this.estudiante.Correo; 
+        const userEmail = this.estudiante.correo; 
         
 
         this.userService.getUserInfoByEmail(userEmail).subscribe({
           next: (estudiante: Estudiante) => {
+            localStorage.setItem('estudiante', JSON.stringify(estudiante));
             this.userStateService.setEstudiante(estudiante);
             this.router.navigate(['/home']);
           }

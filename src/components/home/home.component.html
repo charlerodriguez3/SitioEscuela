@@ -1,10 +1,32 @@
-<div class="header-bar">
-    <span>Bienvenido, {{ estudiante?.Nombre }} {{ estudiante?.Apellido }}</span>
-    <nav>
-      <a href="#">Mis Materias</a>
-      <a href="#">Mis Compañeros de Clase</a>
-    </nav>
-  </div>
-  <hr>
-  <h1>Contenido del Home</h1>
-  <p>Aquí irá el resto de la página principal.</p>
+<div class="header-bar flex justify-between items-center bg-gray-800 text-white py-4 px-6">
+  <span>Bienvenido, {{ estudiante?.nombre }} {{ estudiante?.apellido }}</span>
+  <nav class="space-x-4">
+      <button (click)="navegar('home')" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">Mis materias</button>
+      <button (click)="navegar('companeros')" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">Mis Compañeros de Clase</button>
+      <button (click)="navegar('nueva-clase')" class="bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition duration-200">Agregar Clase</button>
+  </nav>
+</div>
+<hr class="my-6">
+<table class="min-w-full bg-white shadow-md rounded-md overflow-hidden">
+  <thead class="bg-gray-100">
+      <tr>
+          <th class="py-2 px-4 text-left">Materia</th>
+          <th class="py-2 px-4 text-left">Profesor</th>
+          <th class="py-2 px-4 text-left">Créditos</th>
+          <th class="py-2 px-4 text-left">Acciones</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr *ngFor="let materia of misMaterias" class="border-t">
+          <td class="py-2 px-4">{{ materia.nombreMateria }}</td>
+          <td class="py-2 px-4">{{ materia.nombreProfe }} {{ materia.apellidoProfe }}</td>
+          <td class="py-2 px-4">{{ materia.creditosMateria }}</td>
+          <td class="py-2 px-4">
+              <button *ngIf="estudiante?.id" (click)="eliminarMateria(materia.materiaId,estudiante!.id)" 
+                      class="bg-red-600 text-white py-1 px-3 rounded-md hover:bg-red-700 transition duration-200">
+                  Eliminar
+              </button>
+          </td>
+      </tr>
+  </tbody>
+</table>

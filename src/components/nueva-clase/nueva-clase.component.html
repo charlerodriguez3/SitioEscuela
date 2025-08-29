@@ -1,0 +1,35 @@
+<div class="max-w-lg mx-auto p-6 bg-white shadow-md rounded-md">
+    <h2 class="text-2xl font-semibold mb-6">Crear Nueva Clase</h2>
+
+    <form (ngSubmit)="onSubmit()" #nuevaClaseForm="ngForm">
+        <div class="mb-4">
+            <label for="profesorId" class="block text-sm font-medium text-gray-700">Profesor:</label>
+            <select id="profesorId" [(ngModel)]="profesorId" name="profesorId" required
+                    #profesorIdField="ngModel" 
+                    class="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option *ngFor="let profesor of profesores" [value]="profesor.id">
+                    {{ profesor.nombre }} {{ profesor.apellido }}
+                </option>
+            </select>
+        </div>
+        <div class="mb-4">
+            <label for="materia" class="block text-sm font-medium text-gray-700">Materia:</label>
+            <select id="materia" [(ngModel)]="materiaId" name="materiaId" required
+                    #materiaField="ngModel"
+                    class="mt-1 p-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option *ngFor="let materia of materias" [value]="materia.id">
+                    {{ materia.nombre }}
+                </option>
+            </select>
+        </div>
+
+        <button type="submit" [disabled]="!nuevaClaseForm.form.valid"
+                class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition duration-200">
+            Crear Clase
+        </button>
+    </form>
+
+    <div *ngIf="formSubmitted" class="mt-4 text-center text-green-600">
+        <p>Clase creada con éxito!</p>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-md">
+    <h2 class="text-2xl font-semibold mb-4">Mis Compañeros de Clase</h2>
+
+    <table *ngIf="companeros.length > 0" class="min-w-full bg-white shadow-md rounded-md">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="py-2 px-4 text-left">Nombre Estudiante</th>
+                <th class="py-2 px-4 text-left">Apellido Estudiante</th>
+                <th class="py-2 px-4 text-left">Código Materia</th>
+                <th class="py-2 px-4 text-left">Nombre Materia</th>
+                <th class="py-2 px-4 text-left">Créditos Materia</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let companero of companeros" class="border-t">
+                <td class="py-2 px-4">{{ companero.nombreEstudiante }}</td>
+                <td class="py-2 px-4">{{ companero.apellidoEstudiante }}</td>
+                <td class="py-2 px-4">{{ companero.codigoMateria }}</td>
+                <td class="py-2 px-4">{{ companero.nombreMateria }}</td>
+                <td class="py-2 px-4">{{ companero.creditosMateria }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p *ngIf="companeros.length === 0" class="text-gray-600 text-center mt-4">No tienes compañeros en tus materias actuales.</p>
+</div>

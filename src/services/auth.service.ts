@@ -2,20 +2,21 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { Estudiante } from '../models/estudiante.model';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private apiUrl = 'https://localhost:7220/api'; 
+  private apiUrl = environment.apiUrl; 
 
   constructor(private http: HttpClient) {}
 
   login(estudiante: Estudiante): Observable<any> {
     const credentials = {
-      Correo: estudiante.Correo,
-      Clave: estudiante.Clave
+      Correo: estudiante.correo,
+      Clave: estudiante.clave
     };
     return this.http.post(`${this.apiUrl}/Auth`, credentials).pipe(
       tap((response: any) =>{
@@ -31,7 +32,6 @@ export class AuthService {
     return localStorage.getItem('jwtToken');
   }
 
-  // Método para eliminar el token al cerrar sesión
   logout(): void {
     localStorage.removeItem('jwtToken');
   }
